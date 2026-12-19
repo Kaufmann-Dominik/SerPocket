@@ -1,0 +1,6 @@
+# User decision 2026-11-03 after inspecting the prepared 4AX9 structure in Maestro (D28).
+overrides:
+  remove_chains: [I]
+  justification: >-
+    Chain I is the hirudin variant-1 fragment DFEEIPEEYLQ (hirugen, exosite I peptide). It is not the ligand of
+    interest (the active-site inhibitor N5N is) and lies far from the active site; the user judged it unimportant.

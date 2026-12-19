@@ -1,0 +1,86 @@
+# Milestone 1 curation review (human sign-off). Set status: approved | rejected, the approved
+# pdb_id (and accession for chymotrypsin), reviewer and date. `protease-pockets validate-selection`
+# refuses to populate data/selected/ until every target is approved.
+reviews:
+  MASP2:
+    status: approved
+    approved_pdb_id: 9D40
+    approved_accession: null
+    reviewer: Kaufmann-Dominik
+    date: "2026-10-27"
+    comments: "Proposed structure approved as ranked"
+    proposed: 9D40
+  MASP1:
+    status: approved
+    approved_pdb_id: 7ARX
+    approved_accession: null
+    reviewer: Kaufmann-Dominik
+    date: "2026-10-27"
+    comments: "Proposed structure approved as ranked"
+    proposed: 7ARX
+  C1S:
+    status: approved
+    approved_pdb_id: 8TYP
+    approved_accession: null
+    reviewer: Kaufmann-Dominik
+    date: "2026-10-27"
+    comments: "Proposed structure approved as ranked"
+    proposed: 8TYP
+  FXA:
+    status: approved
+    approved_pdb_id: 2W26
+    approved_accession: P00742
+    reviewer: Kaufmann-Dominik
+    date: "2026-10-27"
+    comments: "Rivaroxaban (approved drug) chosen over proposed 3KL6 (letaxaban, clinical); decision D15"
+    proposed: 3KL6
+  THROMBIN:
+    status: approved
+    approved_pdb_id: 4AX9
+    approved_accession: null
+    reviewer: Kaufmann-Dominik
+    date: "2026-10-27"
+    comments: "Proposed structure approved as ranked"
+    proposed: 4AX9
+  CHYMOTRYPSIN:
+    status: approved
+    approved_pdb_id: 6CHA
+    approved_accession: P00766
+    reviewer: Kaufmann-Dominik
+    date: "2026-10-27"
+    comments: "Bovine chymotrypsin A chosen over human CTRC 4H4F; decision D12"
+    proposed:
+      P00766: 6CHA
+      Q99895: 4H4F
+  FXIA:
+    status: approved
+    approved_pdb_id: 7MBO
+    approved_accession: null
+    reviewer: Kaufmann-Dominik
+    date: "2026-10-27"
+    comments: "Proposed structure approved as ranked"
+    proposed: 7MBO
+  FXIIA:
+    status: approved
+    approved_pdb_id: 6X0T
+    approved_accession: null
+    reviewer: Kaufmann-Dominik
+    date: "2026-10-27"
+    comments: "Proposed structure approved as ranked"
+    proposed: 6X0T
+  CFB:
+    status: approved
+    approved_pdb_id: 6RAV
+    approved_accession: null
+    reviewer: Kaufmann-Dominik
+    date: "2026-10-27"
+    comments: "Proposed structure approved as ranked"
+    proposed: 6RAV
+  CFD:
+    status: approved
+    approved_pdb_id: 6FUH
+    approved_accession: P00746
+    reviewer: Kaufmann-Dominik
+    date: "2026-10-27"
+    comments: "Accepted despite triad-geometry/self-inhibition warning; Factor D serves as negative control; decision D16"
+    proposed: 6FUH

@@ -1,0 +1,42 @@
+# Step 4: strict pocket alignment onto MASP-2 (code: src/protease_pockets/align/, command: protease-pockets align).
+# Fixed before the first run. Method: README, step 4.
+reference:
+  target: MASP2
+  preparation_run: run1
+  pocket_reference: data/pockets/MASP2/pocket_reference.yaml   # frozen 19-residue list (D46, D50); never edited here
+
+preparation_run: run1                # Phase 3 run of every target (data/prepared/<T>/<run>/)
+
+# D51 step 1: coarse seed = Schrodinger ska (structalign, as Maestro "Protein Structure Alignment") of the target
+# serine-protease domain onto the MASP-2 serine-protease domain. Domain ranges = plan.json sp_domain (UniProt).
+# The seed only chooses the residue correspondence; it never enters the final transform.
+seed:
+  method: structalign
+  max_rigid_residual: 0.01           # A; seed matrix is recovered by Kabsch from ska's moved coordinates
+
+# D51 step 2: correspondence = 1:1 nearest C-alpha (Hungarian assignment) to each MASP-2 reference C-alpha after
+# the seed. A position without a target C-alpha within max_ca_distance is unmapped (never replaced by a neighbour).
+correspondence:
+  atom: CA
+  max_ca_distance: 3.0               # A
+
+# D51 step 3 / D52: refinement = Kabsch on the paired C-alpha atoms only, outlier rejection like PyMOL super:
+# drop pairs deviating > max(factor x RMSD, min_outlier_distance), at most `cycles` cycles, never fewer than
+# min_pairs. A pair within min_outlier_distance is never an outlier (D56). Rejected pairs stay mapped and enter
+# every metric.
+fit:
+  atoms: [CA]
+  outlier_factor: 2.0
+  cycles: 5
+  min_pairs: 6
+  min_outlier_distance: 1.5          # A (D56, user 2026-11-06)
+
+metrics:
+  backbone_atoms: [N, CA, C, O]
+  distance_bins: [1.0, 2.0, 3.0]     # fraction of mapped positions with C-alpha deviation <= bin
+
+qc:
+  independence_tolerance: 1.0e-6     # final R/t from pair coordinates only == from a randomly rotated target
+  random_seed: 20261106
+
+negative_controls: [CFD]             # D16

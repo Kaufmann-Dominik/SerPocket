@@ -1,0 +1,947 @@
+{
+"source": "MASP-2 9D40 reference pocket (step 3) and pocket alignment (step 4) of project version 1.0.0",
+"targets": [
+"MASP1",
+"C1S",
+"FXA",
+"THROMBIN",
+"CHYMOTRYPSIN",
+"FXIA",
+"FXIIA",
+"CFB",
+"CFD"
+],
+"residues": [
+{
+"key": "B:483:",
+"blosum_self": 8,
+"cells": {
+"MASP1": {
+"d": 0.4169,
+"bl": 8,
+"status": "fit"
+},
+"C1S": {
+"d": 0.5078,
+"bl": 8,
+"status": "fit"
+},
+"FXA": {
+"d": 0.2796,
+"bl": 8,
+"status": "fit"
+},
+"THROMBIN": {
+"d": 0.3586,
+"bl": 8,
+"status": "fit"
+},
+"CHYMOTRYPSIN": {
+"d": 0.3157,
+"bl": 8,
+"status": "fit"
+},
+"FXIA": {
+"d": 0.1239,
+"bl": 8,
+"status": "fit"
+},
+"FXIIA": {
+"d": 0.364,
+"bl": 8,
+"status": "fit"
+},
+"CFB": {
+"d": 0.3762,
+"bl": 8,
+"status": "fit"
+},
+"CFD": {
+"d": 0.698,
+"bl": 8,
+"status": "fit"
+}
+}
+},
+{
+"key": "B:529:",
+"blosum_self": 6,
+"cells": {
+"MASP1": {
+"d": 0.7011,
+"bl": 6,
+"status": "fit"
+},
+"C1S": {
+"d": 0.1974,
+"bl": 6,
+"status": "fit"
+},
+"FXA": {
+"d": 0.7347,
+"bl": 3,
+"status": "fit"
+},
+"THROMBIN": {
+"d": 0.5224,
+"bl": 0,
+"status": "fit"
+},
+"CHYMOTRYPSIN": {
+"d": 1.1022,
+"bl": 0,
+"status": "fit"
+},
+"FXIA": {
+"d": 2.5477,
+"bl": -2,
+"status": "outlier"
+},
+"FXIIA": {
+"d": 0.8305,
+"bl": 3,
+"status": "fit"
+},
+"CFB": {
+"d": 0.63,
+"bl": 3,
+"status": "fit"
+},
+"CFD": {
+"d": 1.7268,
+"bl": 0,
+"status": "fit"
+}
+}
+},
+{
+"key": "B:602:",
+"blosum_self": 7,
+"cells": {
+"MASP1": {
+"d": 0.8872,
+"bl": 7,
+"status": "fit"
+},
+"C1S": {
+"d": 2.639,
+"bl": -2,
+"status": "outlier"
+},
+"FXA": {
+"d": 2.8308,
+"bl": -2,
+"status": "outlier"
+},
+"THROMBIN": {
+"d": 0.6501,
+"bl": -2,
+"status": "fit"
+},
+"CHYMOTRYPSIN": {
+"d": 1.0671,
+"bl": 2,
+"status": "fit"
+},
+"FXIA": {
+"d": 0.6813,
+"bl": 7,
+"status": "fit"
+},
+"FXIIA": {
+"d": 1.2192,
+"bl": 2,
+"status": "fit"
+},
+"CFB": {
+"d": 1.1662,
+"bl": -2,
+"status": "fit"
+},
+"CFD": {
+"d": 1.8622,
+"bl": 2,
+"status": "fit"
+}
+}
+},
+{
+"key": "B:607:",
+"blosum_self": 7,
+"cells": {
+"MASP1": {
+"status": "unmapped"
+},
+"C1S": {
+"d": 2.8916,
+"bl": -2,
+"status": "outlier"
+},
+"FXA": {
+"status": "unmapped"
+},
+"THROMBIN": {
+"status": "unmapped"
+},
+"CHYMOTRYPSIN": {
+"status": "unmapped"
+},
+"FXIA": {
+"status": "unmapped"
+},
+"FXIIA": {
+"status": "unmapped"
+},
+"CFB": {
+"d": 0.8375,
+"bl": 7,
+"status": "fit"
+},
+"CFD": {
+"status": "unmapped"
+}
+}
+},
+{
+"key": "B:608:",
+"blosum_self": 7,
+"cells": {
+"MASP1": {
+"status": "unmapped"
+},
+"C1S": {
+"d": 0.7649,
+"bl": -1,
+"status": "fit"
+},
+"FXA": {
+"status": "unmapped"
+},
+"THROMBIN": {
+"status": "unmapped"
+},
+"CHYMOTRYPSIN": {
+"status": "unmapped"
+},
+"FXIA": {
+"status": "unmapped"
+},
+"FXIIA": {
+"status": "unmapped"
+},
+"CFB": {
+"status": "unmapped"
+},
+"CFD": {
+"status": "unmapped"
+}
+}
+},
+{
+"key": "B:627:",
+"blosum_self": 6,
+"cells": {
+"MASP1": {
+"d": 0.5052,
+"bl": 6,
+"status": "fit"
+},
+"C1S": {
+"d": 0.3209,
+"bl": 6,
+"status": "fit"
+},
+"FXA": {
+"d": 0.5234,
+"bl": 6,
+"status": "fit"
+},
+"THROMBIN": {
+"d": 0.5204,
+"bl": 6,
+"status": "fit"
+},
+"CHYMOTRYPSIN": {
+"d": 1.0541,
+"bl": 0,
+"status": "fit"
+},
+"FXIA": {
+"d": 0.5468,
+"bl": 6,
+"status": "fit"
+},
+"FXIIA": {
+"d": 0.4434,
+"bl": 6,
+"status": "fit"
+},
+"CFB": {
+"d": 1.6233,
+"bl": 1,
+"status": "fit"
+},
+"CFD": {
+"d": 0.7323,
+"bl": 6,
+"status": "fit"
+}
+}
+},
+{
+"key": "B:628:",
+"blosum_self": 4,
+"cells": {
+"MASP1": {
+"d": 0.6082,
+"bl": 1,
+"status": "fit"
+},
+"C1S": {
+"d": 0.302,
+"bl": 4,
+"status": "fit"
+},
+"FXA": {
+"d": 0.3355,
+"bl": 1,
+"status": "fit"
+},
+"THROMBIN": {
+"d": 0.5802,
+"bl": 1,
+"status": "fit"
+},
+"CHYMOTRYPSIN": {
+"d": 0.4702,
+"bl": 4,
+"status": "fit"
+},
+"FXIA": {
+"d": 0.5755,
+"bl": 1,
+"status": "fit"
+},
+"FXIIA": {
+"d": 0.3577,
+"bl": 1,
+"status": "fit"
+},
+"CFB": {
+"d": 1.4585,
+"bl": 1,
+"status": "fit"
+},
+"CFD": {
+"d": 0.3859,
+"bl": 4,
+"status": "fit"
+}
+}
+},
+{
+"key": "B:629:",
+"blosum_self": 9,
+"cells": {
+"MASP1": {
+"d": 0.9775,
+"bl": 9,
+"status": "fit"
+},
+"C1S": {
+"d": 0.291,
+"bl": 9,
+"status": "fit"
+},
+"FXA": {
+"d": 0.418,
+"bl": 9,
+"status": "fit"
+},
+"THROMBIN": {
+"d": 1.0545,
+"bl": 9,
+"status": "fit"
+},
+"CHYMOTRYPSIN": {
+"d": 0.6102,
+"bl": 9,
+"status": "fit"
+},
+"FXIA": {
+"d": 0.9746,
+"bl": 9,
+"status": "fit"
+},
+"FXIIA": {
+"d": 0.3747,
+"bl": 9,
+"status": "fit"
+},
+"CFB": {
+"d": 1.1699,
+"bl": 9,
+"status": "fit"
+},
+"CFD": {
+"d": 0.5678,
+"bl": 9,
+"status": "fit"
+}
+}
+},
+{
+"key": "B:633:",
+"blosum_self": 4,
+"cells": {
+"MASP1": {
+"d": 0.9619,
+"bl": 4,
+"status": "fit"
+},
+"C1S": {
+"d": 0.4053,
+"bl": 4,
+"status": "fit"
+},
+"FXA": {
+"d": 0.6794,
+"bl": 4,
+"status": "fit"
+},
+"THROMBIN": {
+"d": 0.7167,
+"bl": 4,
+"status": "fit"
+},
+"CHYMOTRYPSIN": {
+"d": 0.6495,
+"bl": 4,
+"status": "fit"
+},
+"FXIA": {
+"d": 0.9433,
+"bl": 4,
+"status": "fit"
+},
+"FXIIA": {
+"d": 0.1339,
+"bl": 4,
+"status": "fit"
+},
+"CFB": {
+"d": 0.829,
+"bl": 4,
+"status": "fit"
+},
+"CFD": {
+"d": 1.2776,
+"bl": 4,
+"status": "fit"
+}
+}
+},
+{
+"key": "B:653:",
+"blosum_self": 4,
+"cells": {
+"MASP1": {
+"d": 0.3964,
+"bl": 4,
+"status": "fit"
+},
+"C1S": {
+"d": 0.1692,
+"bl": 4,
+"status": "fit"
+},
+"FXA": {
+"d": 0.2861,
+"bl": 4,
+"status": "fit"
+},
+"THROMBIN": {
+"d": 0.2497,
+"bl": 4,
+"status": "fit"
+},
+"CHYMOTRYPSIN": {
+"d": 0.3178,
+"bl": 4,
+"status": "fit"
+},
+"FXIA": {
+"d": 0.2965,
+"bl": 0,
+"status": "fit"
+},
+"FXIIA": {
+"d": 0.4163,
+"bl": 3,
+"status": "fit"
+},
+"CFB": {
+"d": 0.89,
+"bl": 3,
+"status": "fit"
+},
+"CFD": {
+"d": 0.7807,
+"bl": 4,
+"status": "fit"
+}
+}
+},
+{
+"key": "B:654:",
+"blosum_self": 4,
+"cells": {
+"MASP1": {
+"d": 0.311,
+"bl": 4,
+"status": "fit"
+},
+"C1S": {
+"d": 0.2059,
+"bl": 4,
+"status": "fit"
+},
+"FXA": {
+"d": 0.205,
+"bl": 4,
+"status": "fit"
+},
+"THROMBIN": {
+"d": 0.2754,
+"bl": 4,
+"status": "fit"
+},
+"CHYMOTRYPSIN": {
+"d": 0.2169,
+"bl": 4,
+"status": "fit"
+},
+"FXIA": {
+"d": 0.0644,
+"bl": 4,
+"status": "fit"
+},
+"FXIIA": {
+"d": 0.1143,
+"bl": 4,
+"status": "fit"
+},
+"CFB": {
+"d": 0.434,
+"bl": 4,
+"status": "fit"
+},
+"CFD": {
+"d": 0.3708,
+"bl": 1,
+"status": "fit"
+}
+}
+},
+{
+"key": "B:655:",
+"blosum_self": 11,
+"cells": {
+"MASP1": {
+"d": 0.2543,
+"bl": 11,
+"status": "fit"
+},
+"C1S": {
+"d": 0.3115,
+"bl": 11,
+"status": "fit"
+},
+"FXA": {
+"d": 0.4044,
+"bl": 11,
+"status": "fit"
+},
+"THROMBIN": {
+"d": 0.1588,
+"bl": 11,
+"status": "fit"
+},
+"CHYMOTRYPSIN": {
+"d": 0.2851,
+"bl": 11,
+"status": "fit"
+},
+"FXIA": {
+"d": 0.272,
+"bl": 11,
+"status": "fit"
+},
+"FXIIA": {
+"d": 0.1988,
+"bl": 11,
+"status": "fit"
+},
+"CFB": {
+"d": 0.2813,
+"bl": 11,
+"status": "fit"
+},
+"CFD": {
+"d": 2.2162,
+"bl": -3,
+"status": "fit"
+}
+}
+},
+{
+"key": "B:656:",
+"blosum_self": 6,
+"cells": {
+"MASP1": {
+"d": 0.3671,
+"bl": 6,
+"status": "fit"
+},
+"C1S": {
+"d": 0.3554,
+"bl": 6,
+"status": "fit"
+},
+"FXA": {
+"d": 0.7742,
+"bl": 6,
+"status": "fit"
+},
+"THROMBIN": {
+"d": 0.5482,
+"bl": 6,
+"status": "fit"
+},
+"CHYMOTRYPSIN": {
+"d": 0.5539,
+"bl": 6,
+"status": "fit"
+},
+"FXIA": {
+"d": 0.583,
+"bl": 6,
+"status": "fit"
+},
+"FXIIA": {
+"d": 0.8269,
+"bl": 6,
+"status": "fit"
+},
+"CFB": {
+"d": 1.5705,
+"bl": 6,
+"status": "fit"
+},
+"CFD": {
+"status": "unmapped"
+}
+}
+},
+{
+"key": "B:657:",
+"blosum_self": 4,
+"cells": {
+"MASP1": {
+"d": 0.4277,
+"bl": 0,
+"status": "fit"
+},
+"C1S": {
+"d": 1.1703,
+"bl": -1,
+"status": "fit"
+},
+"FXA": {
+"d": 3.4759,
+"bl": 0,
+"status": "outlier"
+},
+"THROMBIN": {
+"d": 0.2186,
+"bl": 0,
+"status": "fit"
+},
+"CHYMOTRYPSIN": {
+"d": 1.34,
+"bl": 4,
+"status": "fit"
+},
+"FXIA": {
+"d": 0.232,
+"bl": 0,
+"status": "fit"
+},
+"FXIIA": {
+"d": 0.123,
+"bl": 4,
+"status": "fit"
+},
+"CFB": {
+"d": 1.6936,
+"bl": -2,
+"status": "fit"
+},
+"CFD": {
+"d": 2.5601,
+"bl": -2,
+"status": "fit"
+}
+}
+},
+{
+"key": "B:659:",
+"blosum_self": 6,
+"cells": {
+"MASP1": {
+"d": 2.5755,
+"bl": 1,
+"status": "outlier"
+},
+"C1S": {
+"d": 2.1888,
+"bl": 0,
+"status": "outlier"
+},
+"FXA": {
+"status": "unmapped"
+},
+"THROMBIN": {
+"d": 2.5124,
+"bl": 0,
+"status": "outlier"
+},
+"CHYMOTRYPSIN": {
+"d": 1.4441,
+"bl": 0,
+"status": "fit"
+},
+"FXIA": {
+"d": 1.8972,
+"bl": 0,
+"status": "outlier"
+},
+"FXIIA": {
+"d": 1.9287,
+"bl": 0,
+"status": "outlier"
+},
+"CFB": {
+"d": 2.2893,
+"bl": -3,
+"status": "fit"
+},
+"CFD": {
+"status": "unmapped"
+}
+}
+},
+{
+"key": "B:660:",
+"blosum_self": 9,
+"cells": {
+"MASP1": {
+"d": 0.9123,
+"bl": 9,
+"status": "fit"
+},
+"C1S": {
+"d": 0.2626,
+"bl": 9,
+"status": "fit"
+},
+"FXA": {
+"d": 0.7333,
+"bl": 9,
+"status": "fit"
+},
+"THROMBIN": {
+"d": 0.7808,
+"bl": 9,
+"status": "fit"
+},
+"CHYMOTRYPSIN": {
+"d": 0.5779,
+"bl": 9,
+"status": "fit"
+},
+"FXIA": {
+"d": 0.6423,
+"bl": 9,
+"status": "fit"
+},
+"FXIIA": {
+"d": 0.5627,
+"bl": 9,
+"status": "fit"
+},
+"CFB": {
+"status": "unmapped"
+},
+"CFD": {
+"d": 0.8299,
+"bl": 9,
+"status": "fit"
+}
+}
+},
+{
+"key": "B:665:",
+"blosum_self": 5,
+"cells": {
+"MASP1": {
+"d": 1.2176,
+"bl": 1,
+"status": "fit"
+},
+"C1S": {
+"d": 3.3555,
+"bl": -1,
+"status": "outlier"
+},
+"FXA": {
+"d": 1.0949,
+"bl": 1,
+"status": "fit"
+},
+"THROMBIN": {
+"d": 0.9902,
+"bl": 1,
+"status": "fit"
+},
+"CHYMOTRYPSIN": {
+"d": 1.2197,
+"bl": -1,
+"status": "fit"
+},
+"FXIA": {
+"d": 0.8396,
+"bl": 1,
+"status": "fit"
+},
+"FXIIA": {
+"d": 0.7299,
+"bl": 1,
+"status": "fit"
+},
+"CFB": {
+"d": 1.2464,
+"bl": -1,
+"status": "fit"
+},
+"CFD": {
+"d": 2.0556,
+"bl": 1,
+"status": "fit"
+}
+}
+},
+{
+"key": "B:666:",
+"blosum_self": 7,
+"cells": {
+"MASP1": {
+"d": 0.5469,
+"bl": 7,
+"status": "fit"
+},
+"C1S": {
+"d": 0.8583,
+"bl": 7,
+"status": "fit"
+},
+"FXA": {
+"d": 0.2107,
+"bl": 7,
+"status": "fit"
+},
+"THROMBIN": {
+"d": 0.4592,
+"bl": 7,
+"status": "fit"
+},
+"CHYMOTRYPSIN": {
+"d": 0.9349,
+"bl": -3,
+"status": "fit"
+},
+"FXIA": {
+"d": 0.4078,
+"bl": -3,
+"status": "fit"
+},
+"FXIIA": {
+"d": 0.2632,
+"bl": -3,
+"status": "fit"
+},
+"CFB": {
+"d": 0.9168,
+"bl": -2,
+"status": "fit"
+},
+"CFD": {
+"d": 1.0229,
+"bl": -3,
+"status": "fit"
+}
+}
+},
+{
+"key": "B:667:",
+"blosum_self": 6,
+"cells": {
+"MASP1": {
+"d": 0.3185,
+"bl": 6,
+"status": "fit"
+},
+"C1S": {
+"d": 0.499,
+"bl": 6,
+"status": "fit"
+},
+"FXA": {
+"d": 0.2991,
+"bl": 6,
+"status": "fit"
+},
+"THROMBIN": {
+"d": 0.3625,
+"bl": 6,
+"status": "fit"
+},
+"CHYMOTRYPSIN": {
+"d": 0.6081,
+"bl": 6,
+"status": "fit"
+},
+"FXIA": {
+"d": 0.267,
+"bl": 6,
+"status": "fit"
+},
+"FXIIA": {
+"d": 0.277,
+"bl": 6,
+"status": "fit"
+},
+"CFB": {
+"d": 0.7393,
+"bl": -1,
+"status": "fit"
+},
+"CFD": {
+"d": 0.6862,
+"bl": 6,
+"status": "fit"
+}
+}
+}
+]
+}

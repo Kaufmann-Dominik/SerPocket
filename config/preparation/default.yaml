@@ -1,0 +1,89 @@
+# Generic protein-preparation settings (Phase 2/3). No target-specific data belongs here:
+# accession, numbering, mature chains, ligand and loops are derived from the input mmCIF + UniProt.
+# Target-specific manual decisions go to targets/<TARGET>.yaml (overrides, logged on every run).
+#
+# Every value is mapped to a documented `prepwizard` flag in protease_pockets/prep/prepwizard_cmd.py.
+
+reference_ph: 7.4              # pH for Epik (-epik_pH) and PROPKA (-propka_pH)
+epik_ph_range: 0.5             # -epik_pHt
+force_field: S-OPLS            # OPLS4; the only choices prepwizard offers are S-OPLS and OPLS_2005 (D9)
+
+preprocessing:                 # prepwizard stage 1 ("Preprocess"; ProtAssign and minimisation are skipped here)
+  assign_bond_orders: true     # default of prepwizard (CCD templates), recorded for the protocol
+  add_hydrogens: true          # default of prepwizard
+  inspect_disulfides: true     # default of prepwizard (creates S-S bonds)
+  fill_side_chains: true       # -fillsidechains (Prime)
+  fill_loops: true             # -fillloops, restricted by a per-chain FASTA (observed range only)
+  add_oxt: true                # -addOXT
+  max_states: 1                # -max_states (Epik ligand states)
+  retain_primary_ligand: true
+
+cleaning:                      # steps before prepwizard (protease_pockets.schrodinger.prep_clean)
+  to_uniprot_numbering: true
+  back_mutate_to_uniprot: true
+  split_mature_chains: true    # one chain per UniProt mature chain (leaf "Chain" features)
+  remove_adjuvants: true       # crystallisation additives listed in het_groups.yaml
+  remove_glycans: true         # sugars (NAG, BMA, FUC, ...): not part of the pocket comparison (user decision D26)
+  cofactor_radius: 12.0        # keep cofactors/ions within this distance (A) of the primary ligand
+  cap_termini: true            # cap artificial termini (ACE/NMA) ...
+  cap_min_ligand_distance: 12.0   # ... unless closer than this to the ligand (then only reported)
+  # Entries with several copies of the protease: only the copy of the approved chain (selection manifest) is kept,
+  # the other copies are removed. Waters and ions/cofactors labelled with a removed chain are kept only if they lie
+  # within this distance (A) of the kept unit (hydration shell); ligands/other hets of removed copies are removed.
+  copy_water_keep_distance: 3.5
+
+waters:
+  policy: keep_all             # keep_all -> -keepfarwat; delete_far -> -preprocess_watdist <far_distance>
+  far_distance: 5.0            # -watdist (A); only used by delete_far
+
+refinement:                    # prepwizard stage 2 ("Refine")
+  optimise_h_bonds: true       # ProtAssign with water sampling (default of prepwizard stage 2)
+  propka: true                 # PROPKA at reference_ph
+  label_pkas: true
+  minimise: true               # restrained heavy-atom minimisation
+  heavy_atom_rmsd_cutoff: 0.3  # -rmsd (A)
+
+jobs:
+  host: "localhost:4"          # -HOST; entry of schrodinger.hosts
+  timeout_s: 3600
+
+energy_check:
+  enabled: true                # bmin single-point energy with the same OPLS version as the refinement
+
+# Quality control / validation tolerances, fixed BEFORE any comparison (user-confirmed 2026-11-03).
+validation:
+  binding_site_radius: 5.0     # residues with any atom within this distance of the ligand (original structure)
+  versus_original:
+    protein_heavy_atom_rmsd_max: 0.5
+    binding_site_heavy_atom_rmsd_max: 0.4
+    ligand_heavy_atom_rmsd_max: 0.5
+    water_match_distance: 1.0  # A; an original water counts as retained if a prepared water is this close
+  run_to_run:
+    binding_site_protonation_identical: true
+    disulfides_identical: true
+    waters_identical: true
+    ligand_identity_identical: true
+    protein_heavy_atom_rmsd_max: 0.1
+    ligand_heavy_atom_rmsd_max: 0.1
+  chi_deviation_report_deg: 30.0   # side-chain torsion differences above this are listed, never discarded
+  clash_allowable_overlap: 0.4     # A; steric_clash.clash_iterator ignores overlaps smaller than this
+
+# Derivative files (Spec 3.2). A covalent ligand-protein bond is cut only in the receptor/ligand exports (D32). The receptor side
+# is capped with H. These ligand elements are NOT capped: the cut atom stays with its remaining substituents and a negative formal
+# charge is raised by one (D36): tetrahedral boronate B(-) -> trigonal boronic acid B(0).
+export:
+  uncapped_ligand_elements: [B]
+
+# Spec 3.3 quality control. REPORT-ONLY (D33): nothing here fails a run; values outside the limits are flagged
+# "manual_review" in reports/protein_preparation/<target>_qc_report.md. Fixed before the first QC run.
+qc:
+  chain_identity_min: 0.95        # prepared chain vs UniProt sequence (aligned residues, after back-mutation)
+  domain_coverage_min: 0.95       # Peptidase S1 domain residues present within the construct
+  triad_his_ser_max: 4.0          # A, His NE2 - Ser OG; above this the triad is not in the active geometry
+  gap_site_distance: 10.0         # A; internal gaps whose flanking residues are closer to the ligand are "near the site"
+  site_clash_max: 0               # tolerated binding-site clashes; counted without hydrogens and without polar N/O/S pairs >= 2.4 A (D37)
+  ligand_bond_delta_max: 0.10     # A, prepared vs deposited ligand (heavy-atom bonds)
+  ligand_angle_delta_max: 10.0    # deg
+  site_water_loss_max_fraction: 0.25   # share of original binding-site waters without a prepared counterpart
+  # D16: self-inhibited resting state of Factor D is expected, so a non-active triad geometry is "expected", not flagged.
+  negative_control_targets: [CFD]

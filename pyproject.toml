@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "protease-pockets"
+dynamic = ["version"]
+description = "Reproducible serine protease pocket comparison pipeline (MASP-2 reference)"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Dominik Kaufmann" }]
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "gemmi>=0.7",
+    "rdkit",
+    "biopython",
+    "requests",
+    "pyyaml",
+    "pydantic>=2",
+    "typer",
+    "jinja2",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "responses"]
+
+[project.scripts]
+protease-pockets = "protease_pockets.cli:app"
+
+[tool.setuptools.dynamic]
+version = { file = "VERSION" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not network and not schrodinger'"
+markers = [
+    "network: tests that call live public APIs",
+    "schrodinger: tests that need a licensed local Schrödinger installation",
+]

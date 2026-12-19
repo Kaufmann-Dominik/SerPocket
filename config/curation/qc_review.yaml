@@ -1,0 +1,9 @@
+# Human review of items that the Spec 3.3 QC flagged for manual review (report-only, D33).
+# An entry marks one flagged item of one target as reviewed; the flag itself stays in <target>_qc_report.md.
+# phase3_summary.md lists reviewed items separately from open ones.
+reviews:
+  - {target: MASP2, topic: Ligand geometry, decision: accepted, by: Kaufmann-Dominik, date: "2026-11-05"}
+  - {target: C1S, topic: Ligand geometry, decision: accepted, by: Kaufmann-Dominik, date: "2026-11-05"}
+  - {target: FXA, topic: Ligand geometry, decision: accepted, by: Kaufmann-Dominik, date: "2026-11-05"}
+  - {target: THROMBIN, topic: Ligand geometry, decision: accepted, by: Kaufmann-Dominik, date: "2026-11-05"}
+# note for all four: the curator compared prepared and deposited ligand in Maestro and judged the geometry acceptable (D38).

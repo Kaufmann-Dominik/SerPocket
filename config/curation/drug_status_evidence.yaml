@@ -1,0 +1,7 @@
+# Curated drug-development evidence that has no API (e.g. EMA EPAR pages, development-candidate
+# designations in publications). `approved` is only accepted with an EMA or FDA source and
+# verification_status: verified.
+#
+# Fields: comp_id | inchikey | pdb_id, status (approved | clinical | preclinical | experimental | other),
+#         source (e.g. "EMA EPAR", "publication"), url, detail, curator, retrieved_at, verification_status
+entries: []

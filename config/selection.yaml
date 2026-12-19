@@ -1,0 +1,114 @@
+# Step 1 structure-selection settings: the rules, cutoffs and weights of the structure score.
+# The algorithms contain no PDB IDs, ligand codes or residue numbers. Method: README, step 1.
+
+endpoints:
+  rcsb_search: https://search.rcsb.org/rcsbsearch/v2/query
+  rcsb_graphql: https://data.rcsb.org/graphql
+  rcsb_mmcif: https://files.rcsb.org/download/{pdb_id}.cif
+  rcsb_validation_xml: https://files.rcsb.org/pub/pdb/validation_reports/{mid}/{pdb_id_lower}/{pdb_id_lower}_validation.xml.gz
+  rcsb_entry_page: https://www.rcsb.org/structure/{pdb_id}
+  chembl: https://www.ebi.ac.uk/chembl/api/data
+  bindingdb: https://bindingdb.org/rest
+  openfda_drugsfda: https://api.fda.gov/drug/drugsfda.json
+  clinicaltrials: https://clinicaltrials.gov/api/v2/studies
+  europepmc: https://www.ebi.ac.uk/europepmc/webservices/rest
+  doi_resolver: https://doi.org/{doi}
+  pubmed_page: https://pubmed.ncbi.nlm.nih.gov/{pmid}/
+
+search:
+  experimental_methods: ["X-RAY DIFFRACTION", "ELECTRON MICROSCOPY"]
+  graphql_batch_size: 50
+
+tiers:
+  # Tier B = structure-level analysis (download + coordinate checks).
+  tier_b_top_k: 15                    # entries with a non-fragment-size small molecule
+  tier_b_top_k_polypeptide: 5         # entries whose only candidate binder is a peptide/protein chain
+  # Always analyse entries whose ligand reaches these levels, even outside the top K.
+  always_include_drug_status: [approved, clinical]
+  always_include_direct_affinity: true
+
+ligands:
+  # Crystallisation additives, buffers, ions, cryoprotectants, detergents, common cofactors and
+  # glycans. They are recorded but never treated as the ligand of interest.
+  additives: [HOH, DOD, SO4, PO4, PI, GOL, EDO, PEG, PG4, PGE, 1PE, 2PE, P6G, PE4, P33, 15P, XPE, PE8, PEU,
+    ACT, ACY, FMT, DMS, MPD, TRS, EPE, MES, CIT, FLC, TLA, MLI, SIN, BME, IMD, NO3, SCN, AZI, BCT, CO3,
+    NH4, IPA, EOH, MOH, ACE, NHE, CXS, CAC, BOG, LDA, C8E, SPM, DIO, BU3, PGO, PGR, POL, IOD, BR, CL,
+    F, NA, K, LI, RB, CS, CA, MG, MN, ZN, NI, CO, CU, CU1, FE, FE2, CD, HG, PT, SR, BA, YB, SM, GD, HO,
+    AU, AG, PB, TL, NAG, NDG, MAN, BMA, FUC, GAL, GLC, BGC, SIA, FUL, A2G, NGA, XYS, UNX, UNL, UNK,
+    DTT, DTU, GSH, ETF, TFA, OXL, MLA, MLT, PEO, PER, OXY, NO2, SO3, ARS, VO4, WO4, MOO, BEF, ALF, AF3]
+  # Free amino acids / dipeptides that appear as crystallisation components.
+  amino_acid_components: [ALA, ARG, ASN, ASP, CYS, GLN, GLU, GLY, HIS, ILE, LEU, LYS, MET, PHE, PRO, SER,
+    THR, TRP, TYR, VAL]
+  # A ligand qualifies only if a heavy atom lies within this distance of the catalytic Ser OG or His NE2.
+  active_site_distance_A: 5.0
+  # A non-target polymer chain is an active-site polypeptide inhibitor if a heavy atom lies within
+  # this distance of the catalytic Ser OG.
+  polypeptide_active_site_distance_A: 4.0
+  # Atoms closer than this to a protein atom count as a covalent link if no struct_conn exists.
+  covalent_fallback_distance_A: 2.0
+  fragment:
+    max_heavy_atoms: 15               # with no affinity, no drug status and no named series: fragment-like
+    keywords: ["fragment screen", "fragment-based", "fragment screening", "pandda", "xchem", "fragment soak",
+               "crystallographic fragment"]
+  ligand_class_factors:               # binding-class factor applied in the ligand sub-score
+    small_molecule: 1.0
+    covalent_small_molecule: 0.7      # user decision D4
+    polypeptide_inhibitor: 0.5        # user decision D3
+
+eligibility:
+  max_resolution_xray_A: 3.0          # hard limit; justified exceptions only via ligand_overrides.yaml
+  preferred_resolution_A: 2.5
+  max_resolution_em_A: 3.5
+  min_em_ligand_q_score: 0.5          # below this (or absent) an EM pocket is flagged for manual review
+  min_sp_domain_identity: 0.95        # identity of the aligned catalytic domain to the intended isoform
+  min_sp_domain_coverage: 0.80        # fraction of the UniProt Peptidase S1 domain present in the entity
+  triad:
+    his_ne2_ser_og_max_A: 4.0
+    his_nd1_asp_od_max_A: 3.6
+  activation:
+    salt_bridge_max_A: 4.0            # Ile16 N to Asp194 OD1/OD2
+    peptide_bond_max_A: 2.0           # C(i-1)–N(i) distance that counts as an intact peptide bond
+  pocket_radius_A: 6.0                # residues within this distance of the ligand define the local pocket
+
+scoring:
+  weights:
+    pocket: 0.30
+    ligand: 0.20
+    affinity: 0.20
+    drug: 0.15
+    resolution: 0.15
+  pocket:
+    # sub-weights inside the pocket sub-score
+    weights: {completeness: 0.35, rsrz: 0.20, mutations: 0.15, altlocs: 0.10, rfree: 0.10, clashscore: 0.10}
+    rfree_anchors: [[0.18, 1.0], [0.25, 0.6], [0.30, 0.0]]
+    clashscore_anchors: [[2.0, 1.0], [10.0, 0.5], [20.0, 0.0]]
+  ligand:
+    weights: {rscc: 0.45, completeness: 0.30, occupancy: 0.25}
+    rscc_anchors: [[0.80, 0.0], [0.95, 1.0]]
+    occupancy_anchors: [[0.5, 0.0], [1.0, 1.0]]
+  affinity:
+    direct_ki_kd: 1.0
+    direct_ic50: 0.8
+    direct_kinetic: 0.8               # kinact/Ki for covalent inhibitors
+    qualified: 0.5
+    uncertain: 0.0
+    analogue: 0.0                     # analogue values are reported, never transferred
+    missing: 0.0
+  drug:
+    approved: 1.0
+    clinical: 0.7
+    preclinical: 0.4
+    experimental: 0.2
+    other: 0.0
+  resolution_anchors: [[1.2, 1.0], [2.0, 0.75], [2.5, 0.5], [3.0, 0.0]]
+
+robustness:
+  one_at_a_time_factors: [0.5, 1.5]
+  dirichlet_samples: 2000
+  dirichlet_concentration: 50.0
+  seed: 20261027
+  unstable_top1_fraction: 0.7
+
+shortlist:
+  keep: 5
+  min_keep: 3

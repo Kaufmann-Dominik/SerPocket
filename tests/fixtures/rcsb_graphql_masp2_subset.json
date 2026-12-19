@@ -1,0 +1,995 @@
+{
+ "data": {
+  "entries": [
+   {
+    "rcsb_id": "1ZJK",
+    "struct": {
+     "title": "Crystal structure of the zymogen catalytic region of human MASP-2"
+    },
+    "struct_keywords": {
+     "pdbx_keywords": "HYDROLASE",
+     "text": "beta barrel, modular protein, HYDROLASE"
+    },
+    "exptl": [
+     {
+      "method": "X-RAY DIFFRACTION"
+     }
+    ],
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.18
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 1,
+     "nonpolymer_entity_count": 0
+    },
+    "rcsb_accession_info": {
+     "deposit_date": "2005-04-29T00:00:00Z",
+     "initial_release_date": "2005-07-26T00:00:00Z",
+     "revision_date": "2024-10-30T00:00:00Z",
+     "major_revision": 1,
+     "minor_revision": 5
+    },
+    "refine": [
+     {
+      "ls_R_factor_R_free": 0.25285,
+      "ls_R_factor_R_work": 0.20491,
+      "ls_d_res_high": 2.18
+     }
+    ],
+    "em_3d_reconstruction": null,
+    "pdbx_vrpt_summary_em": null,
+    "pdbx_vrpt_summary_geometry": [
+     {
+      "clashscore": 3.37,
+      "percent_ramachandran_outliers": 1.55,
+      "percent_rotamer_outliers": 4.38
+     }
+    ],
+    "pdbx_vrpt_summary_diffraction": [
+     {
+      "DCC_Rfree": 0.2596,
+      "percent_RSRZ_outliers": 8.21
+     }
+    ],
+    "rcsb_primary_citation": {
+     "title": "A True Autoactivating Enzyme: Structural insight into mannose-binding lectin-associated serine protease-2 activations",
+     "journal_abbrev": "J.Biol.Chem.",
+     "year": 2005,
+     "pdbx_database_id_DOI": "10.1074/jbc.M506051200",
+     "pdbx_database_id_PubMed": 16040602,
+     "rcsb_authors": [
+      "Gal, P.",
+      "Harmat, V.",
+      "Kocsis, A.",
+      "Bian, T.",
+      "Barna, L.",
+      "Ambrus, G.",
+      "Vegh, B.",
+      "Balczer, J.",
+      "Sim, R.B.",
+      "Naray-Szabo, G.",
+      "Zavodszky, P."
+     ]
+    },
+    "pdbx_deposit_group": null,
+    "rcsb_binding_affinity": null,
+    "polymer_entities": [
+     {
+      "rcsb_id": "1ZJK_1",
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "ASMTGWKIHYTSTAHACPYPMAPPNGHVSPVQAKYILKDSFSIFCETGYELLQGHLPLKSFTAVCQKDGSWDRPMPACSIVDCGPPDDLPSGRVEYITGPGVTTYKAVIQYSCEETFYTMKVNDGKYVCEADGFWTSSKGEKSLPVCEPVCGLSARTTGGQIYGGQKAKPGDFPWQVLILGGTTAAGALLYDNWVLTAAHAVYEQKHDASALDIRMGTLKRLSPHYTQAWSEAVFIHEGYTHDAGFDNDIALIKLNNKVVINSNITPICLPRKEAESFMRTDDIGTASGWGLTQRGFLARNLMYVDIPIVDHQKCTAAYEKPPYPRGSVTANMLCAGLESGGKDSCRGDSGGALVFLDSETERWFVGGIVSWGSMNCGEAGQYGVYTKVINYIPWIENIISDF",
+       "rcsb_entity_polymer_type": "Protein",
+       "pdbx_strand_id": "A",
+       "rcsb_mutation_count": 1,
+       "rcsb_sample_sequence_length": 403
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "Mannan-binding lectin serine protease 2",
+       "pdbx_mutation": "R444Q",
+       "pdbx_number_of_molecules": 1,
+       "formula_weight": 44.032
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens",
+        "ncbi_taxonomy_id": 9606
+       }
+      ],
+      "rcsb_polymer_entity_container_identifiers": {
+       "entity_id": "1",
+       "auth_asym_ids": [
+        "A"
+       ],
+       "asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_name": "UniProt",
+         "database_accession": "O00187",
+         "database_isoform": null,
+         "provenance_source": "SIFTS"
+        }
+       ]
+      },
+      "rcsb_polymer_entity_align": [
+       {
+        "reference_database_name": "UniProt",
+        "reference_database_accession": "O00187",
+        "reference_database_isoform": null,
+        "provenance_source": "SIFTS",
+        "aligned_regions": [
+         {
+          "entity_beg_seq_id": 4,
+          "ref_beg_seq_id": 287,
+          "length": 400
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "nonpolymer_entities": null
+   },
+   {
+    "rcsb_id": "9D40",
+    "struct": {
+     "title": "Crystal structure of the catalytic region of human MASP-2 with specific inhibitor Analog 20"
+    },
+    "struct_keywords": {
+     "pdbx_keywords": "HYDROLASE/INHIBITOR",
+     "text": "Inhibitor, MASP2, hydrolase, HYDROLASE-INHIBITOR complex"
+    },
+    "exptl": [
+     {
+      "method": "X-RAY DIFFRACTION"
+     }
+    ],
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.76
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 1,
+     "nonpolymer_entity_count": 2
+    },
+    "rcsb_accession_info": {
+     "deposit_date": "2024-08-12T00:00:00Z",
+     "initial_release_date": "2025-04-16T00:00:00Z",
+     "revision_date": "2025-04-16T00:00:00Z",
+     "major_revision": 1,
+     "minor_revision": 0
+    },
+    "refine": [
+     {
+      "ls_R_factor_R_free": 0.2538,
+      "ls_R_factor_R_work": 0.1979,
+      "ls_d_res_high": 1.76
+     }
+    ],
+    "em_3d_reconstruction": null,
+    "pdbx_vrpt_summary_em": null,
+    "pdbx_vrpt_summary_geometry": [
+     {
+      "clashscore": 1.27,
+      "percent_ramachandran_outliers": 0.0,
+      "percent_rotamer_outliers": 0.41
+     }
+    ],
+    "pdbx_vrpt_summary_diffraction": [
+     {
+      "DCC_Rfree": 0.2424,
+      "percent_RSRZ_outliers": 9.46
+     }
+    ],
+    "rcsb_primary_citation": {
+     "title": "Small molecule inhibitors of mannan-binding lectin-associated serine Proteases-2 and-3.",
+     "journal_abbrev": "Eur.J.Med.Chem.",
+     "year": 2025,
+     "pdbx_database_id_DOI": "10.1016/j.ejmech.2025.117238",
+     "pdbx_database_id_PubMed": 40010268,
+     "rcsb_authors": [
+      "Nakhla, M.C.",
+      "Comita, J.",
+      "Shapiro, A.B.",
+      "Moussa, S.H.",
+      "Chen, A.",
+      "Eyermann, C.J.",
+      "O'Donnell, J.P.",
+      "Miller, A.A.",
+      "Granger, B.A."
+     ]
+    },
+    "pdbx_deposit_group": null,
+    "rcsb_binding_affinity": null,
+    "polymer_entities": [
+     {
+      "rcsb_id": "9D40_1",
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "IVDCGPPDDLPSGRVEYITGPGVTTYKAVIQYSCEETFYTMKVNDGKYVCEADGFWTSSKGEKSLPVCEPVCGLSARTTGGRIYGGQKAKPGDFPWQVLILGGTTAAGALLYDNWVLTAAHAVYEQKHDASALDIRMGTLKRLSPHYTQAWSEAVFIHEGYTHDAGFDNDIALIKLNNKVVINSNITPICLPRKEAESFMRTDDIGTASGWGLTQRGFLARNLMYVDIPIVDHQKCTAAYEKPPYPRGSVTANMLCAGLESGGKDSCRGDSGGALVFLDSETERWFVGGIVSWGSMNCGEAGQYGVYTKVINYIPWIENIISDF",
+       "rcsb_entity_polymer_type": "Protein",
+       "pdbx_strand_id": "A",
+       "rcsb_mutation_count": 0,
+       "rcsb_sample_sequence_length": 324
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "Mannan-binding lectin serine protease 2 B chain",
+       "pdbx_mutation": null,
+       "pdbx_number_of_molecules": 1,
+       "formula_weight": 35.366
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens",
+        "ncbi_taxonomy_id": 9606
+       }
+      ],
+      "rcsb_polymer_entity_container_identifiers": {
+       "entity_id": "1",
+       "auth_asym_ids": [
+        "A"
+       ],
+       "asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_name": "UniProt",
+         "database_accession": "O00187",
+         "database_isoform": null,
+         "provenance_source": "SIFTS"
+        }
+       ]
+      },
+      "rcsb_polymer_entity_align": [
+       {
+        "reference_database_name": "UniProt",
+        "reference_database_accession": "O00187",
+        "reference_database_isoform": null,
+        "provenance_source": "SIFTS",
+        "aligned_regions": [
+         {
+          "entity_beg_seq_id": 1,
+          "ref_beg_seq_id": 363,
+          "length": 324
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "nonpolymer_entities": [
+     {
+      "rcsb_nonpolymer_entity_container_identifiers": {
+       "entity_id": "3",
+       "nonpolymer_comp_id": "A1A1Z",
+       "auth_asym_ids": [
+        "A"
+       ],
+       "asym_ids": [
+        "D"
+       ]
+      },
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "N-{[4-(2-amino-1H-imidazol-4-yl)phenyl]methyl}-2-[4-(benzenesulfonamido)phenyl]acetamide",
+       "pdbx_number_of_molecules": 1
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "A1A1Z",
+        "name": "N-{[4-(2-amino-1H-imidazol-4-yl)phenyl]methyl}-2-[4-(benzenesulfonamido)phenyl]acetamide",
+        "formula": "C24 H23 N5 O3 S",
+        "formula_weight": 461.536,
+        "type": "non-polymer",
+        "pdbx_formal_charge": 0
+       },
+       "rcsb_chem_comp_descriptor": {
+        "SMILES": "c1ccc(cc1)S(=O)(=O)Nc2ccc(cc2)CC(=O)NCc3ccc(cc3)c4c[nH]c(n4)N",
+        "SMILES_stereo": "c1ccc(cc1)S(=O)(=O)Nc2ccc(cc2)CC(=O)NCc3ccc(cc3)c4c[nH]c(n4)N",
+        "InChI": "InChI=1S/C24H23N5O3S/c25-24-27-16-22(28-24)19-10-6-18(7-11-19)15-26-23(30)14-17-8-12-20(13-9-17)29-33(31,32)21-4-2-1-3-5-21/h1-13,16,29H,14-15H2,(H,26,30)(H3,25,27,28)",
+        "InChIKey": "SVDHOWDKPFNTMO-UHFFFAOYSA-N"
+       },
+       "rcsb_chem_comp_info": {
+        "atom_count": 56,
+        "atom_count_heavy": 33,
+        "atom_count_chiral": 0,
+        "bond_count": 59
+       },
+       "drugbank": null,
+       "pdbx_reference_molecule": null,
+       "rcsb_chem_comp_related": [
+        {
+         "resource_name": "PubChem",
+         "resource_accession_code": "172916337"
+        }
+       ]
+      },
+      "nonpolymer_entity_instances": [
+       {
+        "rcsb_nonpolymer_entity_instance_container_identifiers": {
+         "auth_asym_id": "A",
+         "auth_seq_id": "703",
+         "comp_id": "A1A1Z",
+         "asym_id": "D"
+        },
+        "rcsb_nonpolymer_instance_validation_score": [
+         {
+          "RSCC": 0.93,
+          "RSR": 0.095,
+          "completeness": 1.0,
+          "average_occupancy": 1.0,
+          "Q_score": null,
+          "is_best_instance": "Y",
+          "intermolecular_clashes": 0,
+          "ranking_model_fit": 0.633,
+          "stereo_outliers": 0
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "rcsb_nonpolymer_entity_container_identifiers": {
+       "entity_id": "2",
+       "nonpolymer_comp_id": "GOL",
+       "auth_asym_ids": [
+        "A"
+       ],
+       "asym_ids": [
+        "B",
+        "C"
+       ]
+      },
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "GLYCEROL",
+       "pdbx_number_of_molecules": 2
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "GOL",
+        "name": "GLYCEROL",
+        "formula": "C3 H8 O3",
+        "formula_weight": 92.094,
+        "type": "non-polymer",
+        "pdbx_formal_charge": 0
+       },
+       "rcsb_chem_comp_descriptor": {
+        "SMILES": "C(C(CO)O)O",
+        "SMILES_stereo": "C(C(CO)O)O",
+        "InChI": "InChI=1S/C3H8O3/c4-1-3(6)2-5/h3-6H,1-2H2",
+        "InChIKey": "PEDCQBHIVMGVHV-UHFFFAOYSA-N"
+       },
+       "rcsb_chem_comp_info": {
+        "atom_count": 14,
+        "atom_count_heavy": 6,
+        "atom_count_chiral": 0,
+        "bond_count": 13
+       },
+       "drugbank": {
+        "drugbank_info": {
+         "drugbank_id": "DB09462",
+         "drug_groups": [
+          "investigational",
+          "approved"
+         ],
+         "name": "Glycerin"
+        }
+       },
+       "pdbx_reference_molecule": null,
+       "rcsb_chem_comp_related": [
+        {
+         "resource_name": "DrugBank",
+         "resource_accession_code": "DB09462"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "GLCROL01"
+        },
+        {
+         "resource_name": "PubChem",
+         "resource_accession_code": "753"
+        },
+        {
+         "resource_name": "CAS",
+         "resource_accession_code": "56-81-5"
+        },
+        {
+         "resource_name": "CAS",
+         "resource_accession_code": "8043-29-6"
+        },
+        {
+         "resource_name": "ChEBI",
+         "resource_accession_code": "CHEBI:17522"
+        },
+        {
+         "resource_name": "ChEBI",
+         "resource_accession_code": "CHEBI:17754"
+        },
+        {
+         "resource_name": "ChEMBL",
+         "resource_accession_code": "CHEMBL692"
+        }
+       ]
+      },
+      "nonpolymer_entity_instances": [
+       {
+        "rcsb_nonpolymer_entity_instance_container_identifiers": {
+         "auth_asym_id": "A",
+         "auth_seq_id": "701",
+         "comp_id": "GOL",
+         "asym_id": "B"
+        },
+        "rcsb_nonpolymer_instance_validation_score": [
+         {
+          "RSCC": 0.954,
+          "RSR": 0.07,
+          "completeness": 1.0,
+          "average_occupancy": 1.0,
+          "Q_score": null,
+          "is_best_instance": "N",
+          "intermolecular_clashes": 0,
+          "ranking_model_fit": 0.7804,
+          "stereo_outliers": 0
+         }
+        ]
+       },
+       {
+        "rcsb_nonpolymer_entity_instance_container_identifiers": {
+         "auth_asym_id": "A",
+         "auth_seq_id": "702",
+         "comp_id": "GOL",
+         "asym_id": "C"
+        },
+        "rcsb_nonpolymer_instance_validation_score": [
+         {
+          "RSCC": 0.811,
+          "RSR": 0.095,
+          "completeness": 1.0,
+          "average_occupancy": 1.0,
+          "Q_score": null,
+          "is_best_instance": "Y",
+          "intermolecular_clashes": 0,
+          "ranking_model_fit": 0.3891,
+          "stereo_outliers": 0
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "3TVJ",
+    "struct": {
+     "title": "Catalytic fragment of MASP-2 in complex with its specific inhibitor developed by directed evolution on SGCI scaffold"
+    },
+    "struct_keywords": {
+     "pdbx_keywords": "HYDROLASE",
+     "text": "in vitro evolution, specific inhibitor, allostery, hydrolase"
+    },
+    "exptl": [
+     {
+      "method": "X-RAY DIFFRACTION"
+     }
+    ],
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.28
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 3,
+     "nonpolymer_entity_count": 1
+    },
+    "rcsb_accession_info": {
+     "deposit_date": "2011-09-20T00:00:00Z",
+     "initial_release_date": "2012-04-25T00:00:00Z",
+     "revision_date": "2024-11-20T00:00:00Z",
+     "major_revision": 1,
+     "minor_revision": 4
+    },
+    "refine": [
+     {
+      "ls_R_factor_R_free": 0.20532,
+      "ls_R_factor_R_work": 0.15623,
+      "ls_d_res_high": 1.28
+     }
+    ],
+    "em_3d_reconstruction": null,
+    "pdbx_vrpt_summary_em": null,
+    "pdbx_vrpt_summary_geometry": [
+     {
+      "clashscore": 7.88,
+      "percent_ramachandran_outliers": 0.0,
+      "percent_rotamer_outliers": 0.68
+     }
+    ],
+    "pdbx_vrpt_summary_diffraction": [
+     {
+      "DCC_Rfree": 0.2109,
+      "percent_RSRZ_outliers": 4.44
+     }
+    ],
+    "rcsb_primary_citation": {
+     "title": "Monospecific Inhibitors Show That Both Mannan-binding Lectin-associated Serine Protease-1 (MASP-1) and -2 Are Essential for Lectin Pathway Activation and Reveal Structural Plasticity of MASP-2.",
+     "journal_abbrev": "J.Biol.Chem.",
+     "year": 2012,
+     "pdbx_database_id_DOI": "10.1074/jbc.M112.354332",
+     "pdbx_database_id_PubMed": 22511776,
+     "rcsb_authors": [
+      "Heja, D.",
+      "Harmat, V.",
+      "Fodor, K.",
+      "Wilmanns, M.",
+      "Dobo, J.",
+      "Kekesi, K.A.",
+      "Zavodszky, P.",
+      "Gal, P.",
+      "Pal, G."
+     ]
+    },
+    "pdbx_deposit_group": null,
+    "rcsb_binding_affinity": null,
+    "polymer_entities": [
+     {
+      "rcsb_id": "3TVJ_3",
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSGEVTCEPGTTFKDKCNTCRCGSDGKSAVCTKLWCNQ",
+       "rcsb_entity_polymer_type": "Protein",
+       "pdbx_strand_id": "I",
+       "rcsb_mutation_count": 5,
+       "rcsb_sample_sequence_length": 38
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "Protease inhibitor SGPI-2",
+       "pdbx_mutation": "A83V, L86K, K87L, A88W, P90N",
+       "pdbx_number_of_molecules": 1,
+       "formula_weight": 4.021
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Schistocerca gregaria",
+        "ncbi_taxonomy_id": 7010
+       }
+      ],
+      "rcsb_polymer_entity_container_identifiers": {
+       "entity_id": "3",
+       "auth_asym_ids": [
+        "I"
+       ],
+       "asym_ids": [
+        "C"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_name": "UniProt",
+         "database_accession": "O46162",
+         "database_isoform": null,
+         "provenance_source": "SIFTS"
+        }
+       ]
+      },
+      "rcsb_polymer_entity_align": [
+       {
+        "reference_database_name": "UniProt",
+        "reference_database_accession": "O46162",
+        "reference_database_isoform": null,
+        "provenance_source": "SIFTS",
+        "aligned_regions": [
+         {
+          "entity_beg_seq_id": 4,
+          "ref_beg_seq_id": 57,
+          "length": 35
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "rcsb_id": "3TVJ_2",
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "IYGGQKAKPGDFPWQVLILGGTTAAGALLYDNWVLTAAHAVYEQKHDASALDIRMGTLKRLSPHYTQAWSEAVFIHEGYTHDAGFDNDIALIKLNNKVVINSNITPICLPRKEAESFMRTDDIGTASGWGLTQRGFLARNLMYVDIPIVDHQKCTAAYEKPPYPRGSVTANMLCAGLESGGKDSCRGDSGGALVFLDSETERWFVGGIVSWGSMNCGEAGQYGVYTKVINYIPWIENIISDF",
+       "rcsb_entity_polymer_type": "Protein",
+       "pdbx_strand_id": "B",
+       "rcsb_mutation_count": 0,
+       "rcsb_sample_sequence_length": 242
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "Mannan-binding lectin serine protease 2 B chain",
+       "pdbx_mutation": null,
+       "pdbx_number_of_molecules": 1,
+       "formula_weight": 26.543
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens",
+        "ncbi_taxonomy_id": 9606
+       }
+      ],
+      "rcsb_polymer_entity_container_identifiers": {
+       "entity_id": "2",
+       "auth_asym_ids": [
+        "B"
+       ],
+       "asym_ids": [
+        "B"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_name": "UniProt",
+         "database_accession": "O00187",
+         "database_isoform": null,
+         "provenance_source": "SIFTS"
+        }
+       ]
+      },
+      "rcsb_polymer_entity_align": [
+       {
+        "reference_database_name": "UniProt",
+        "reference_database_accession": "O00187",
+        "reference_database_isoform": null,
+        "provenance_source": "SIFTS",
+        "aligned_regions": [
+         {
+          "entity_beg_seq_id": 1,
+          "ref_beg_seq_id": 445,
+          "length": 242
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "rcsb_id": "3TVJ_1",
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "ASMTIVDCGPPDDLPSGRVEYITGPGVTTYKAVIQYSCEETFYTMKVNDGKYVCDADGFWTSSKGEKSLPVCEPVCGLSARTTGGR",
+       "rcsb_entity_polymer_type": "Protein",
+       "pdbx_strand_id": "A",
+       "rcsb_mutation_count": 0,
+       "rcsb_sample_sequence_length": 86
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "Mannan-binding lectin serine protease 2 A chain",
+       "pdbx_mutation": null,
+       "pdbx_number_of_molecules": 1,
+       "formula_weight": 9.217
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens",
+        "ncbi_taxonomy_id": 9606
+       }
+      ],
+      "rcsb_polymer_entity_container_identifiers": {
+       "entity_id": "1",
+       "auth_asym_ids": [
+        "A"
+       ],
+       "asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_name": "UniProt",
+         "database_accession": "O00187",
+         "database_isoform": null,
+         "provenance_source": "SIFTS"
+        }
+       ]
+      },
+      "rcsb_polymer_entity_align": [
+       {
+        "reference_database_name": "UniProt",
+        "reference_database_accession": "O00187",
+        "reference_database_isoform": null,
+        "provenance_source": "SIFTS",
+        "aligned_regions": [
+         {
+          "entity_beg_seq_id": 5,
+          "ref_beg_seq_id": 363,
+          "length": 82
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "nonpolymer_entities": [
+     {
+      "rcsb_nonpolymer_entity_container_identifiers": {
+       "entity_id": "4",
+       "nonpolymer_comp_id": "SO4",
+       "auth_asym_ids": [
+        "B"
+       ],
+       "asym_ids": [
+        "D"
+       ]
+      },
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "SULFATE ION",
+       "pdbx_number_of_molecules": 1
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "SO4",
+        "name": "SULFATE ION",
+        "formula": "O4 S",
+        "formula_weight": 96.063,
+        "type": "non-polymer",
+        "pdbx_formal_charge": -2
+       },
+       "rcsb_chem_comp_descriptor": {
+        "SMILES": "[O-]S(=O)(=O)[O-]",
+        "SMILES_stereo": "[O-]S(=O)(=O)[O-]",
+        "InChI": "InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2",
+        "InChIKey": "QAOWNCQODCNURD-UHFFFAOYSA-L"
+       },
+       "rcsb_chem_comp_info": {
+        "atom_count": 5,
+        "atom_count_heavy": 5,
+        "atom_count_chiral": 0,
+        "bond_count": 4
+       },
+       "drugbank": {
+        "drugbank_info": {
+         "drugbank_id": "DB14546",
+         "drug_groups": [
+          "investigational"
+         ],
+         "name": "Sulfate ion"
+        }
+       },
+       "pdbx_reference_molecule": null,
+       "rcsb_chem_comp_related": [
+        {
+         "resource_name": "DrugBank",
+         "resource_accession_code": "DB14546"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "ACUBAC"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "ABUWAY"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "ABUWEC"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "AFOLIQ04"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "AFOLIQ"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "AFOLIQ05"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "ACADEO"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "ACOZOI"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "AFOLIQ01"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "AFOLIQ02"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "AFOLIQ03"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "AFOLIQ06"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "ADUXAA"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "ADESON10"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "AFAXAG"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "ABOBAV"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "ADENSL"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "ADHCOS10"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "ACUKIV"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "ABIZER"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "ADESUL"
+        },
+        {
+         "resource_name": "CCDC/CSD",
+         "resource_accession_code": "ACEYUD"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "1530986"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "1010246"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "1010918"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "1538457"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "1010981"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "2104289"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "1542156"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "1200011"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "5000039"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "9000652"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "9003569"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "9004484"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "2014508"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "9007569"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "9008047"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "2300259"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "7228504"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "7228505"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "9009882"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "9009883"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "4124677"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "9012270"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "4313263"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "2102491"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "1528159"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "1528837"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "8103630"
+        },
+        {
+         "resource_name": "COD",
+         "resource_accession_code": "9015524"
+        },
+        {
+         "resource_name": "PubChem",
+         "resource_accession_code": "1117"
+        },
+        {
+         "resource_name": "CAS",
+         "resource_accession_code": "14808-79-8"
+        },
+        {
+         "resource_name": "CAS",
+         "resource_accession_code": "52037-76-0"
+        },
+        {
+         "resource_name": "ChEBI",
+         "resource_accession_code": "CHEBI:16189"
+        }
+       ]
+      },
+      "nonpolymer_entity_instances": [
+       {
+        "rcsb_nonpolymer_entity_instance_container_identifiers": {
+         "auth_asym_id": "B",
+         "auth_seq_id": "1",
+         "comp_id": "SO4",
+         "asym_id": "D"
+        },
+        "rcsb_nonpolymer_instance_validation_score": [
+         {
+          "RSCC": 0.98,
+          "RSR": 0.065,
+          "completeness": 1.0,
+          "average_occupancy": 1.0,
+          "Q_score": null,
+          "is_best_instance": "Y",
+          "intermolecular_clashes": 0,
+          "ranking_model_fit": 0.8616,
+          "stereo_outliers": 0
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

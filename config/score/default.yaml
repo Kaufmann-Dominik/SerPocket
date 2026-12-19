@@ -1,0 +1,23 @@
+# Step 5: pocket similarity score of every protease against the MASP-2 reference pocket, and its stability.
+# Code: src/protease_pockets/score/. Command: protease-pockets score
+#
+#   seq_i = clip((BLOSUM62(a_i, b_i) + 4) / (BLOSUM62(a_i, a_i) + 4), 0, 1)
+#   geo_i = 1 for d_i <= d0, then linear down to 0 at the correspondence cutoff of step 4
+#           (config/alignment/default.yaml: correspondence.max_ca_distance = 3.0 A)
+#   s_i   = w * seq_i + (1 - w) * geo_i          (0 for a position without partner)
+#   Score = mean of s_i over all reference residues
+reference_target: MASP2                                    # must equal reference_target in config/targets.yaml
+pocket_residues: data/pockets/MASP2/pocket_residues.csv    # step 3 (rows with is_reference_pocket = True)
+pocket_reference: data/pockets/MASP2/pocket_reference.yaml # step 3 (reference residue list + PDB id)
+alignments: data/alignments                                # step 4 (alignment_metrics.csv, <T>/correspondence.csv)
+output_dir: reports/figures
+
+defaults:
+  w: 0.5      # weight of the sequence term; 1 - w goes to the geometry term
+  d0: 1.0     # A; full geometric credit up to d0 (noise of structure and alignment)
+
+# Stability: the ranking is recomputed for every point of a full grid over this box.
+sweep:
+  w: [0.0, 1.0]
+  d0: [0.5, 1.5]   # A
+  steps: 21        # values per parameter, end points included -> 21 x 21 = 441 settings

@@ -1,0 +1,49 @@
+# Environment detection settings. Paths here are search candidates, not assumptions:
+# everything is verified by `protease-pockets env-report`.
+
+schrodinger:
+  env_var: SCHRODINGER
+  search_globs: ["/opt/schrodinger*", "/opt/schrodinger/*"]
+  preferred_release: "2026-3"
+  # Ubuntu 26.04 (glibc 2.43) refuses to load libxtb.so.6 without this tunable. It is injected
+  # into the environment of every Schrödinger subprocess; it is not set globally.
+  required_env:
+    GLIBC_TUNABLES: glibc.rtld.execstack=2
+  # Licence features the pipeline uses (checked with utilities/lictest by env-report):
+  licence_features:
+    - MMLIBS             # Schrödinger Python API (structure handling, interactions, ska structure alignment)
+    - MAESTRO_MAIN       # Protein Preparation Workflow (prepwizard)
+    - PSP_PLOP           # Prime: missing side chains and loops
+    - EPIK_MAIN          # Epik: ligand protonation / tautomer states
+    - IMPACT_MAIN        # restrained minimisation in prepwizard refine
+    - FFLD_OPLS_MAIN     # OPLS4 (S-OPLS) force field
+    - MMOD_MACROMODEL    # bmin single-point energy in the output check of step 2
+  python_modules:
+    - schrodinger.structure
+    - schrodinger.application.prepwizard
+    - schrodinger.structutils.interactions
+    - schrodinger.structutils.interactions.hbond
+    - schrodinger.structutils.interactions.salt_bridge
+    - schrodinger.structutils.interactions.pi
+    - schrodinger.structutils.interactions.steric_clash
+    - schrodinger.structutils.interactionfp
+    - schrodinger.structutils.analyze
+    - schrodinger.structutils.rmsd
+    - schrodinger.structutils.structalign2
+  utilities: [prepwizard, lictest]
+  timeout_s: 300
+
+external_tools:
+  executables: [mkdssp]             # DSSP 4.x from conda-forge (environment.yml), step 5
+
+network_endpoints:
+  rcsb_search: https://search.rcsb.org/rcsbsearch/v2/query
+  rcsb_data: https://data.rcsb.org/graphql
+  rcsb_files: https://files.rcsb.org/download/1PPB.cif
+  pdbe_api: https://www.ebi.ac.uk/pdbe/api/
+  uniprot: https://rest.uniprot.org/uniprotkb/P00742?fields=accession&format=json
+  chembl: https://www.ebi.ac.uk/chembl/api/data/status.json
+  bindingdb: https://www.bindingdb.org/
+  openfda: https://api.fda.gov/drug/drugsfda.json?limit=1
+  clinicaltrials: https://clinicaltrials.gov/api/v2/version
+  europepmc: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=MASP-2&format=json&pageSize=1

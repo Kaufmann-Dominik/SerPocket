@@ -1,0 +1,6 @@
+# Justified manual overrides of automatic eligibility decisions (spec: "allow justified exceptions").
+# Each override needs a scientific justification, the person deciding and the date.
+#
+# Fields: target, pdb_id, rule (e.g. resolution | binding_site | fragment | activation | ligand_class),
+#         action (allow | reject), justification, decided_by, date
+overrides: []

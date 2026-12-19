@@ -1,0 +1,50 @@
+# Step 3: MASP-2 pocket definition (code: src/protease_pockets/pocket/, command: protease-pockets pocket).
+# Fixed before the first run. Method: README, step 3.
+target: MASP2
+ligand_source: plan                  # ligand residue name comes from the preparation plan (prepared/<T>/<run>/plan.json)
+
+pockets:
+  direct_cutoff: 4.0                 # A, heavy atom - heavy atom (Spec 4.3 A, configurable)
+  extended_cutoff: 6.0               # A (Spec 4.3 B)
+  sensitivity_cutoffs: [3.5, 4.0, 4.5, 5.0]   # Spec 4.4
+
+# D39/D40: primary reference pocket = residues with >= 1 typed interaction AND a heavy atom inside the direct-contact
+# pocket. Water-mediated and unfavourable contacts never qualify. This list is frozen for Phase 5 (Spec 5.2).
+reference:
+  qualifying_types: [hydrogen_bond, aromatic_hydrogen_bond, halogen_bond, salt_bridge, pi_pi, cation_pi,
+                     hydrophobic, vdw_contact]
+  reported_only_types: [water_bridge, unfavorable_contact]
+
+interactions:
+  # null = default of schrodinger.structutils.interactions.hbond (Maestro preference default); effective values are
+  # recorded in interactions.json (hbond_api_arguments) and the observed geometry of every bond is stored.
+  hbond: {max_dist: null, min_donor_angle: null, min_acceptor_angle: null}
+  salt_bridge_cutoff: 5.0
+  contacts:                          # Maestro contact criteria (Workspace > Display Hydrophobic Interactions)
+    good_ratio: 1.3                  # C = d / (r_vdW,i + r_vdW,j): 0.89 <= C < 1.3 = good contact
+    bad_ratio: 0.89
+    ugly_ratio: 0.75
+    search_cutoff: 6.0
+    hydrophobic_smarts: "[#6!$([C,c][O,o])&!$([C,c][N,n]),S&^3,P,Cl,Br,I]"   # display_hydrophobic_interactions.py
+
+# Functional pocket (Spec 4.3 C): curated, reported only, NOT used by Phase 5. Positions are chymotrypsin numbering of
+# bovine chymotrypsinogen A (P00766); each is mapped to MASP-2 through a sequence alignment (never assumed equal).
+functional:
+  reference_accession: P00766
+  reference_target: CHYMOTRYPSIN    # its preparation plan.json holds the UniProt sequence of P00766
+  reference_domain: [16, 243]       # catalytic domain of P00766 (UniProt numbering = chymotrypsin numbering)
+  target_domain: [445, 684]         # MASP-2 serine protease domain (plan.json sp_domain)
+  anchors: {57: 483, 102: 532, 195: 633, 189: 627}        # chymotrypsin -> MASP-2 (UniProt numbering); mismatch = error
+  triad_residue_names: {57: HIS, 102: ASP, 195: SER}      # must match the MASP-2 sequence at the mapped positions
+  subsites:                          # chymotrypsin numbering; curated from the literature below, review needed
+    catalytic_triad: [57, 102, 195]
+    oxyanion_hole: [193, 195]
+    S1: [189, 190, 191, 192, 214, 215, 216, 224, 225, 226, 227, 228]
+    S2: [57, 99]
+    S3_S4: [97, 99, 172, 174, 215, 216, 217]
+    S1_prime: [40, 41, 42, 57, 143, 151]
+  references:
+    - "Schechter I, Berger A (1967) Biochem Biophys Res Commun 27:157 (subsite nomenclature)"
+    - "Perona JJ, Craik CS (1995) Protein Sci 4:337 (structural basis of substrate specificity in the serine proteases)"
+    - "Hedstrom L (2002) Chem Rev 102:4501 (serine protease mechanism and specificity)"
+  require_inside_extended: true      # a subsite residue joins the functional pocket only if it lies in the extended pocket

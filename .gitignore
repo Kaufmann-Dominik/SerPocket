@@ -1,0 +1,27 @@
+# Created by the pipeline: steps 1-5 recreate everything, nothing here is shared through git
+data/
+reports/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+
+# Schrödinger job byproducts
+*.log.old
+*_workdir/
+.schrodinger/
+
+# Local notes of the author (not part of the shared project)
+.docs/
+CHANGELOG.md
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,24 @@
+# Standard (non-Schrödinger) Python environment for the protease pocket pipeline.
+# Schrödinger-dependent steps run separately via $SCHRODINGER/run (see README, Installation).
+name: protease-pockets
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12.16
+  - numpy=2.5.4
+  - pandas=3.1.0
+  - scipy=1.18.1
+  - gemmi=0.7.5
+  - rdkit=2026.09.1
+  - biopython=1.88
+  - dssp=4.6.1            # mkdssp 4.6.1, secondary structure
+  - requests=2.34.2
+  - pyyaml=6.0.3
+  - pydantic=2.14.1
+  - typer=0.27.3
+  - jinja2=3.1.6
+  - matplotlib=3.11.2
+  - pytest=9.1.1
+  - responses=0.26.3
+  - pip=26.2.2

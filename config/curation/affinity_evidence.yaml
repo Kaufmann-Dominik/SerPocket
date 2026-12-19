@@ -1,0 +1,57 @@
+# Literature-curated affinity values (spec Phase 1.5), used when databases have no value for a
+# candidate ligand. Every entry must cite a source that was actually read, with the exact location
+# and a verbatim quote. `verification_status`: needs_human_verification | verified | rejected.
+# Values are never estimated, converted (IC50 -> Ki) or transferred between compounds/species.
+#
+# Fields: target_accession, comp_id | inchikey | (pdb_id + binder_type: polypeptide), measurement, relation,
+#         value, unit, assay, conditions, species, doi, pmid, source_url, location, quote,
+#         identity_match (exact | connectivity), confidence (direct | qualified | uncertain),
+#         curator, retrieved_at, verification_status, notes
+#
+#
+# STATUS 2026-10-27: two curated literature entries (decision D14). Entries are matched by
+# comp_id (small molecules) or pdb_id + binder_type: polypeptide (SFMI-1 has no CCD component).
+# DOIs were verified via Crossref and abstract quotes checked against Europe PMC (see `notes`).
+entries:
+  - target_accession: P48740
+    pdb_id: 7ARX
+    binder_type: polypeptide
+    ligand_name: SFMI-1 (sunflower MASP-1 inhibitor, chain C of 7ARX, sequence GICSRSLPPICIPD)
+    measurement: Ki
+    relation: "="
+    value: 65
+    unit: nM
+    assay: MASP-1 inhibition (enzyme kinetics)
+    doi: 10.4049/jimmunol.1001819
+    pmid: "20817870"
+    location: Abstract
+    quote: "SFMI-1 inhibits both MASP-1 and MASP-2 with a K(I) of 65 and 1030 nM, respectively"
+    identity_match: exact
+    confidence: direct
+    curator: Kaufmann-Dominik
+    retrieved_at: "2026-10-27"
+    verification_status: verified
+    notes:
+      - "The curator cited 10.1021/acschembio.2c00114 (the 7ARX primary citation, which describes the structure). The quoted sentence is in the abstract of the 2010 J Immunol paper 10.4049/jimmunol.1001819 (cited as citation 1 in the 7ARX mmCIF), so that paper is recorded as the source of the value."
+      - "Sequence of chain C (entity 3, described as SFMI1 in the entry): GICSRSLPPICIPD, 14 residues. Pro13 and Asp14 have no coordinates (listed in _pdbx_unobs_or_zero_occ_residues), so the modelled inhibitor is GICSRSLPPICI (residues 1-12). Confirmed in the mmCIF and by the curator; identity rests on the entry's SFMI1 designation."
+
+  - target_accession: P09871
+    comp_id: SQT
+    measurement: Ki
+    relation: "="
+    value: 8.5
+    unit: uM
+    assay: competitive inhibition of recombinant human C1s-2sp (the construct crystallised in 8TYP); fit to a competitive inhibition model
+    species: Homo sapiens
+    doi: 10.4049/jimmunol.2300630
+    pmid: "38149922"
+    location: "Page 695 / Fig 4B (curator)"
+    quote: "Fitting these data to a competitive inhibition model yields a Ki of 8.5 uM"
+    identity_match: exact
+    confidence: direct
+    curator: Kaufmann-Dominik
+    retrieved_at: "2026-10-27"
+    verification_status: verified
+    notes:
+      - "SQT = compound A1, 6-(4-phenylpiperazin-1-yl)pyridine-3-carboximidamide."
+      - "Resolved by the curator (2026-10-27): 8.5 uM refers to recombinant human C1s-2sp, the construct in the 8TYP crystal structure. The abstract values of the same paper (Kd ~9.8 uM, Ki ~5.8 uM) refer to native human C1s extracted from human serum and are NOT used for 8TYP."

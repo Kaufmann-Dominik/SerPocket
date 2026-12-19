@@ -1,0 +1,46 @@
+# Secondary structure (DSSP) of the prepared receptors (step 5: secondary_structure_tracks figure).
+# Input: data/prepared/<T>/<run>/export/atoms_receptor.json (protein atoms, as in step 4), written as a clean mmCIF
+# (heavy atoms, no ACE/NMA caps, Schrödinger state names -> standard names). Not the PDB/mmCIF exports: mkdssp rejects
+# the Schrödinger mmCIF, and the 9D40 PDB export lacks the last residues of chain A.
+preparation_run: run1
+executable: mkdssp                   # conda-forge `dssp` (mkdssp 4.x) in the protease-pockets env
+
+# Reduction of the DSSP 8 (+PPII) states to three: everything not listed here is coil (C)
+three_state:
+  H: [H, G, I]
+  E: [E, B]
+
+# RSA = ACC / theoretical maximum ASA (Tien et al. 2013, PLoS One 8:e80635); table from Bio.PDB.DSSP.residue_max_acc
+rsa_scale: Wilke
+
+# Loops, defined from the DSSP states, without any residue numbering.
+# A loop is every contiguous stretch of the SP domain whose DSSP state is not in sse_states (also a single residue);
+# 3-10 helices (G), pi-helices (I), isolated bridges (B), turns, bends, PPII and coil all count. Loops are numbered
+# L1..Ln (N -> C) per protease; a chain change or a residue without DSSP state ends a loop.
+# Classic names come from structural anchors (code: secstruct/annotate.name_loops):
+#   60-loop   loop holding the triad His (plan.json triad.H)
+#   99-loop   loop holding the triad Asp (open in plan.json -> candidate with carboxylate O closest to His ND1)
+#   170-loop  loop after the helix holding the first Cys of the one disulfide with Cys in H and Cys in E
+#             (Cys168-Cys182), ending at the strand of the second Cys
+#   186-loop  loop holding the catalytic Ser (plan.json triad.S)
+#   220-loop  loop holding the partner Cys of the disulfide that leaves the 186-loop (Cys191-Cys220)
+# An anchor in H/E (C1S His475) leaves the name unassigned with a note in loops.csv. 37-, 70-80- and autolysis loop
+# are deliberately not named: no anchor exists in all ten structures (user decision 2026-11-16).
+loops:
+  sse_states: [H, E]
+  helix_states: [H]                  # 170-loop disulfide: first Cys in one of these states
+  strand_states: [E]                 # 170-loop disulfide: second Cys in one of these states
+  disulfide_max_sg: 2.5              # A, SG-SG
+
+# Pocket positions (in_reference_pocket, masp2_residue, triangles in the figure) come from the MASP-2 reference pocket
+# (data/pockets/MASP2/pocket_reference.yaml, step 3) and the pocket alignment (data/alignments/<T>/, step 4).
+
+# Figure: structure-based alignment onto MASP-2 (secstruct/structalign). Superposition = the global ska seed of
+# step 4 (data/alignments/<T>/alignment.json); residues aligned in sequence order by dynamic programming on the
+# C-alpha distances (TM-score kernel, affine gaps). Pairs farther apart than max_ca_distance are faded.
+structural_alignment:
+  max_ca_distance: 3.0               # A, as correspondence.max_ca_distance in step 4
+
+references:
+  - "Kabsch W, Sander C (1983) Biopolymers 22:2577 (DSSP)"
+  - "Tien MZ et al. (2013) PLoS One 8:e80635 (maximum ASA)"

@@ -1,0 +1,133 @@
+# Step 1: the ten proteases of the comparison and the reference they are compared with.
+#
+# Only identifiers and definitions live here. Sequence-derived facts (mature chain boundaries,
+# Peptidase S1 domain, active-site residues, disulfides) are resolved from UniProt at runtime by
+# `protease-pockets targets` and written to data/metadata/targets_resolved.json, so nothing here
+# is a hand-typed residue number.
+#
+# entities: one or more UniProt entities that can represent the target. `role: primary` is the
+# intended entity. Additional entities are only allowed where a user decision says so
+# and are ranked separately, never merged silently.
+
+reference_target: MASP2          # the reference protease; steps 3-5 check that their configs use the same id
+
+targets:
+  - id: MASP2
+    name: MASP-2
+    active_form: Active MASP-2 (cleaved, two-chain; serine protease domain)
+    entities:
+      - accession: O00187
+        isoform: O00187-1
+        species: Homo sapiens
+        role: primary
+
+  - id: MASP1
+    name: MASP-1
+    active_form: Active MASP-1 (cleaved, two-chain; MASP-1-specific serine protease domain)
+    # The gene also encodes MASP-3 (alternative SP-domain exon). MASP-3 entries map to the same
+    # accession and must be rejected by the isoform-specific SP-domain identity check.
+    entities:
+      - accession: P48740
+        isoform: P48740-1
+        species: Homo sapiens
+        role: primary
+    exclude_isoforms: [P48740-2]
+    allowed_ligand_classes: [small_molecule, covalent_small_molecule, polypeptide_inhibitor]
+
+  - id: C1S
+    name: C1s
+    active_form: Active C1s (cleaved, two-chain)
+    entities:
+      - accession: P09871
+        isoform: P09871-1
+        species: Homo sapiens
+        role: primary
+
+  - id: FXA
+    name: Factor X
+    active_form: Factor Xa (activated, heavy chain carries the protease domain)
+    entities:
+      - accession: P00742
+        isoform: P00742-1
+        species: Homo sapiens
+        role: primary
+
+  - id: THROMBIN
+    name: Thrombin
+    active_form: Factor IIa / alpha-thrombin (heavy chain carries the protease domain)
+    entities:
+      - accession: P00734
+        isoform: P00734-1
+        species: Homo sapiens
+        role: primary
+
+  - id: CHYMOTRYPSIN
+    name: Chymotrypsin
+    active_form: Active chymotrypsin
+    # User decision 2026-10-27: human CTRB1/CTRB2 have no PDB entries. Rank human CTRC and bovine
+    # chymotrypsin A separately; the entity is chosen at the Milestone 1 curation review.
+    entity_decision: pending_review
+    entities:
+      - accession: P17538
+        isoform: P17538-1
+        species: Homo sapiens
+        role: primary
+        note: Human chymotrypsinogen B1 (CTRB1), intended entity.
+      - accession: Q6GPI1
+        isoform: Q6GPI1-1
+        species: Homo sapiens
+        role: alternative
+        note: Human chymotrypsinogen B2 (CTRB2).
+      - accession: Q99895
+        isoform: Q99895-1
+        species: Homo sapiens
+        role: alternative
+        note: Human chymotrypsin C (CTRC), a different chymotrypsin isoform.
+      - accession: P00766
+        isoform: P00766-1
+        species: Bos taurus
+        role: alternative
+        species_exception: true
+        note: Bovine chymotrypsinogen A, the classical chymotrypsin and reference of chymotrypsin numbering.
+
+  - id: FXIA
+    name: Factor XI
+    active_form: Factor XIa (activated; catalytic domain)
+    entities:
+      - accession: P03951
+        isoform: P03951-1
+        species: Homo sapiens
+        role: primary
+
+  - id: FXIIA
+    name: Factor XII
+    active_form: Factor XIIa (activated; beta-FXIIa / catalytic domain)
+    entities:
+      - accession: P00748
+        isoform: P00748-1
+        species: Homo sapiens
+        role: primary
+
+  - id: CFB
+    name: Complement Factor B
+    active_form: Bb / active catalytic (serine protease) domain
+    # Bb's protease domain has no free Ile16-type N-terminus; activation = Ba segment not attached (D11).
+    activation_salt_bridge_check: false
+    entities:
+      - accession: P00751
+        isoform: P00751-1
+        species: Homo sapiens
+        role: primary
+
+  - id: CFD
+    name: Complement Factor D
+    active_form: Catalytically competent Factor D
+    # Mature factor D circulates in a self-inhibited resting conformation; catalytic competence
+    # cannot be decided from metadata alone and is always flagged for manual review.
+    # D16: user accepted the self-inhibited state; Factor D is the NEGATIVE CONTROL of the comparison.
+    manual_review_flags: [factor_d_activity_state]
+    entities:
+      - accession: P00746
+        isoform: P00746-1
+        species: Homo sapiens
+        role: primary

@@ -1,0 +1,47 @@
+{
+ "query_id": "674c5a31-d682-4298-83c3-1a69cc705ad1",
+ "result_type": "entry",
+ "total_count": 10,
+ "result_set": [
+  {
+   "identifier": "1Q3X",
+   "score": 1.0
+  },
+  {
+   "identifier": "1SZB",
+   "score": 1.0
+  },
+  {
+   "identifier": "1ZJK",
+   "score": 1.0
+  },
+  {
+   "identifier": "3TVJ",
+   "score": 1.0
+  },
+  {
+   "identifier": "5JPM",
+   "score": 1.0
+  },
+  {
+   "identifier": "7PQN",
+   "score": 1.0
+  },
+  {
+   "identifier": "9D17",
+   "score": 1.0
+  },
+  {
+   "identifier": "9D3Y",
+   "score": 1.0
+  },
+  {
+   "identifier": "9D40",
+   "score": 1.0
+  },
+  {
+   "identifier": "9D4D",
+   "score": 1.0
+  }
+ ]
+}

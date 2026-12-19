@@ -1,0 +1,7 @@
+# User decision 2026-11-03 after inspecting the prepared 6CHA structure in Maestro (D27).
+overrides:
+  remove_chains: [A]
+  justification: >-
+    Chain A (residues 1-13, the N-terminal A-chain of chymotrypsin, disulfide-bonded to chain B via Cys1-Cys122) lies
+    about 21 A from the ligand PBA and is not needed for the pocket comparison (user decision). Consequence: Cys122 of
+    chain B loses its disulfide partner and is prepared as a free thiol.

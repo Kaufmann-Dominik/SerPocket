@@ -1,0 +1,11 @@
+# Classification of het groups by residue name (data, not code). Anything not listed is "unknown":
+# unknown hets other than the primary ligand are kept and reported for a manual decision.
+adjuvants: [GOL, EDO, PEG, PGE, PG4, PGO, P6G, 1PE, 2PE, PE4, PE5, PE8, 15P, MPD, MRD, MES, TRS, BTB,
+  EPE, HEP, SO4, PO4, ACT, ACY, FMT, DMS, DMF, IPA, EOH, MOH, BME, DTT, TAR, CIT, FLC, MLI, NO3, SCN, IOD,
+  BR, TFA, CAC, OLC, OLA, OLB, MYR, PLM, STE, LDA, BOG, DDM, LMT, CLR_, OCT, D10, C8E]
+ions: [NA, K, CL, MG, CA, ZN, MN, FE, FE2, CU, CU1, CO, NI, CD, HG, SR, BA, LI, RB, CS, F]
+cofactors: [HEM, HEC, HEA, FAD, FMN, NAD, NAP, NDP, NAI, ATP, ADP, AMP, ANP, ACP, GTP, GDP, GNP,
+  SAM, SAH, PLP, TPP, COA, ACO, BCT, CLR, CHL, BCL, PQN, UQ1, SF4, FES, F3S]
+water: [HOH, WAT, H2O, DOD]
+# Sugars of N-/O-glycans. Policy in default.yaml (cleaning.remove_glycans); user decision 2026-11-03 (D26).
+glycans: [NAG, NDG, BMA, MAN, FUC, FUL, GAL, GLA, BGC, GLC, SIA, A2G, NGA, XYP, BGC, RIB]
